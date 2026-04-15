@@ -1,0 +1,178 @@
+:root {
+    --primary: #4361ee;
+    --secondary: #3a0ca3;
+    --accent: #4cc9f0;
+    --dark: #0f172a;
+    --darker: #0a0f1f;
+    --light: #f8fafc;
+    --gray: #94a3b8;
+    --border: #1e293b;
+    --card-bg: rgba(30, 41, 59, 0.7);
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+    background: radial-gradient(circle at top, var(--dark), var(--darker));
+    color: var(--light);
+    font-family: 'Inter', 'Segoe UI', sans-serif;
+    line-height: 1.6;
+    padding: 20px;
+}
+
+.container { max-width: 1100px; margin: 0 auto; }
+
+/* HEADER LOGIC - Fixed stack issues */
+header {
+    text-align: center;
+    padding: 60px 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.logo-container { margin-bottom: 30px; }
+
+.logo {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+}
+
+.logo-icon { font-size: 2.5rem; color: var(--accent); }
+
+h1 { font-size: 3.2rem; font-weight: 800; }
+
+.x-badge {
+    background: var(--accent);
+    color: var(--darker);
+    padding: 0 10px;
+    border-radius: 8px;
+    font-size: 0.8em;
+}
+
+/* STATS GRID - 3 Columns horizontal */
+.stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    width: 100%;
+    max-width: 900px;
+    margin: 40px 0;
+}
+
+.stat-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    padding: 25px;
+    border-radius: 20px;
+    backdrop-filter: blur(10px);
+}
+
+.stat-value { font-size: 2rem; font-weight: 800; color: var(--accent); }
+
+/* SECTIONS & STEPS */
+.section { margin: 80px 0; width: 100%; }
+.section-header { text-align: center; margin-bottom: 40px; }
+
+.step-badge {
+    background: var(--primary);
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 0.75rem;
+    font-weight: bold;
+    margin-bottom: 10px;
+    display: inline-block;
+}
+
+.steps-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 20px;
+}
+
+.mini-card {
+    background: var(--darker);
+    padding: 30px;
+    border-radius: 15px;
+    border: 1px solid var(--border);
+    text-align: center;
+}
+
+.highlight-card { border-color: var(--accent); }
+
+/* FILTER SECTION */
+.filter-action-box { display: flex; justify-content: center; }
+.filter-card {
+    background: var(--card-bg);
+    border: 1px solid var(--primary);
+    padding: 40px;
+    border-radius: 25px;
+    width: 100%;
+    max-width: 700px;
+    text-align: center;
+}
+
+.manual-box {
+    background: #050811;
+    padding: 12px;
+    border-radius: 10px;
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    margin-top: 20px;
+    border: 1px solid var(--border);
+}
+
+.manual-box code { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--gray); font-size: 0.8rem; }
+
+/* FEATURES GRID - Fixed alignment */
+.features {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 30px;
+}
+
+.feature-card {
+    background: var(--card-bg);
+    padding: 30px;
+    border-radius: 20px;
+    border: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+}
+
+.feature-icon { font-size: 2rem; color: var(--accent); margin-bottom: 15px; }
+
+/* BUTTONS */
+.btn {
+    padding: 12px 25px;
+    border-radius: 10px;
+    text-decoration: none;
+    font-weight: bold;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    transition: 0.3s;
+    cursor: pointer;
+    border: none;
+}
+
+.btn-primary { background: var(--primary); color: white; }
+.btn-accent { background: var(--accent); color: var(--darker); }
+
+/* SUPPORT & FOOTER */
+.support-grid { display: flex; justify-content: center; gap: 40px; margin-bottom: 40px; }
+.support-item { display: flex; align-items: center; gap: 10px; }
+.support-item a { color: var(--accent); text-decoration: none; }
+
+.footer { text-align: center; padding: 40px; border-top: 1px solid var(--border); color: var(--gray); }
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+    .stats { grid-template-columns: 1fr; }
+    h1 { font-size: 2.2rem; }
+}
