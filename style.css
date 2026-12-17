@@ -102,7 +102,7 @@ h1 { font-size: 3.2rem; font-weight: 800; }
 
 .highlight-card { border-color: var(--accent); }
 
-.manager-links { display: flex; justify-content: center; gap: 16px; margin-top: 12px; }
+.manager-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 16px; margin-top: 12px; }
 .manager-links a { color: var(--accent); text-decoration: none; font-weight: 600; }
 .manager-links a:hover { text-decoration: underline; }
 
