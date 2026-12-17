@@ -41,8 +41,9 @@ function animateNumber(element) {
             else if (target >= 1000) element.innerText = (target / 1000).toFixed(1) + "K+";
             else element.innerText = target + "M+";
         } else {
-            let suffix = target === 99.7 ? "%" : (target >= 1000 ? "K+" : "M+");
-            element.innerText = current.toFixed(1) + suffix;
+            if (target === 99.7) element.innerText = current.toFixed(1) + "%";
+            else if (target >= 1000) element.innerText = (current / 1000).toFixed(1) + "K+";
+            else element.innerText = current.toFixed(1) + "M+";
         }
     }, stepTime);
 }
@@ -51,12 +52,15 @@ function animateNumber(element) {
  * Reveal effects for cards on scroll
  */
 function initScrollAnimations() {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
     const elements = document.querySelectorAll('.feature-card, .mini-card, .filter-card');
     const revealObserver = new IntersectionObserver((entries) => {
         entries.forEach(entry => {
             if (entry.isIntersecting) {
                 entry.target.style.opacity = "1";
                 entry.target.style.transform = "translateY(0)";
+                revealObserver.unobserve(entry.target);
             }
         });
     }, { threshold: 0.1 });
@@ -73,7 +77,12 @@ function initScrollAnimations() {
  * Handles the Manual URL Copy feature
  */
 function copyFilterUrl() {
-    const url = "https://raw.githubusercontent.com/M0ofex/anti-adblock-killerx/main/AakEliteX-filters.txt";
+    const url = document.querySelector('.manual-box code')?.textContent.trim();
+    if (!url || !navigator.clipboard?.writeText) {
+        console.error('Clipboard API unavailable');
+        return;
+    }
+
     navigator.clipboard.writeText(url).then(() => {
         const btn = document.querySelector('.copy-btn');
         const icon = btn.querySelector('i');
