@@ -12,7 +12,7 @@ document.addEventListener('DOMContentLoaded', () => {
  * intersectionObserver for the Stats Counter
  */
 function initStatsCounter() {
-    const stats = document.querySelectorAll('.stat-value');
+    const stats = document.querySelectorAll('.stat-value[data-target]');
     const observer = new IntersectionObserver((entries) => {
         entries.forEach(entry => {
             if (entry.isIntersecting) {
@@ -26,8 +26,9 @@ function initStatsCounter() {
 }
 
 function animateNumber(element) {
-    const target = parseFloat(element.getAttribute('data-target'));
-    const duration = 2000; 
+    const target = parseInt(element.getAttribute('data-target'), 10);
+    if (isNaN(target)) return;
+    const duration = 1200;
     const stepTime = 30;
     const increment = target / (duration / stepTime);
     let current = 0;
@@ -36,14 +37,9 @@ function animateNumber(element) {
         current += increment;
         if (current >= target) {
             clearInterval(timer);
-            // Final Formatting logic
-            if (target === 99.7) element.innerText = "99.7%";
-            else if (target >= 1000) element.innerText = (target / 1000).toFixed(1) + "K+";
-            else element.innerText = target + "M+";
+            element.innerText = String(target);
         } else {
-            if (target === 99.7) element.innerText = current.toFixed(1) + "%";
-            else if (target >= 1000) element.innerText = (current / 1000).toFixed(1) + "K+";
-            else element.innerText = current.toFixed(1) + "M+";
+            element.innerText = String(Math.floor(current));
         }
     }, stepTime);
 }
