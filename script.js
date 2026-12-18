@@ -6,6 +6,7 @@
 document.addEventListener('DOMContentLoaded', () => {
     initStatsCounter();
     initScrollAnimations();
+    initSettingsBridge();
 });
 
 /**
@@ -67,6 +68,55 @@ function initScrollAnimations() {
         el.style.transition = "all 0.5s ease-out";
         revealObserver.observe(el);
     });
+}
+
+function initSettingsBridge() {
+    const statusEl = document.getElementById('aak-status');
+    const controlsEl = document.getElementById('aak-controls');
+    if (!statusEl || !controlsEl) return;
+
+    let currentState = null;
+    const ids = ['enabled', 'spoof', 'strict', 'debug', 'float'];
+    const mapKey = { enabled: 'enabled', spoof: 'spoof', strict: 'strict', debug: 'debug', float: 'floatBtn' };
+
+    const render = (state) => {
+        currentState = state;
+        statusEl.textContent = `Connected to AakScript X v${state.version || '4.7.0'}`;
+        statusEl.className = 'settings-status connected';
+        controlsEl.hidden = false;
+        ids.forEach(k => {
+            const el = document.getElementById(`opt-${k}`);
+            if (el) el.checked = Boolean(state.settings[mapKey[k]]);
+        });
+        document.getElementById('aak-wl-count').textContent = `Whitelisted sites: ${(state.settings.whitelist || []).length}`;
+        document.getElementById('aak-lr-count').textContent = `Learned sites: ${Object.keys(state.settings.learned || {}).length}`;
+    };
+
+    const pushSettings = (patch) => {
+        if (!currentState) return;
+        window.postMessage({ type: 'AAK_SET_SETTINGS', settings: { ...currentState.settings, ...patch } }, '*');
+    };
+
+    ids.forEach(k => {
+        document.getElementById(`opt-${k}`)?.addEventListener('change', (e) => {
+            pushSettings({ [mapKey[k]]: e.target.checked });
+        });
+    });
+
+    document.getElementById('aak-clear-wl')?.addEventListener('click', () => pushSettings({ whitelist: [] }));
+    document.getElementById('aak-clear-lr')?.addEventListener('click', () => pushSettings({ learned: {} }));
+
+    window.addEventListener('message', (e) => {
+        if (e.source === window && e.data?.type === 'AAK_STATE') render(e.data);
+    });
+
+    window.postMessage({ type: 'AAK_GET_STATE' }, '*');
+    setTimeout(() => {
+        if (!currentState) {
+            statusEl.textContent = 'Userscript not detected — install AakScript X (Step 2) to manage settings here.';
+            statusEl.className = 'settings-status offline';
+        }
+    }, 800);
 }
 
 /**
