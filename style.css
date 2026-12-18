@@ -134,14 +134,23 @@ h1 { font-size: 3.2rem; font-weight: 800; }
 
 /* LIVE SETTINGS */
 .settings-card { background: var(--card-bg); border: 1px solid var(--border); padding: 30px; border-radius: 20px; width: 100%; max-width: 700px; }
+.settings-status-bar { display: flex; align-items: center; justify-content: center; gap: 10px; flex-wrap: wrap; }
 .settings-status { font-weight: 600; color: var(--gray); text-align: center; }
-.settings-status.connected { color: #10b981; margin-bottom: 18px; }
+.settings-status.connected { color: #10b981; }
 .settings-status.offline { color: #f59e0b; }
-.settings-list { display: flex; flex-direction: column; gap: 12px; }
+.settings-saved { font-size: 0.8rem; font-weight: 600; color: #10b981; background: rgba(16, 185, 129, 0.12); border: 1px solid rgba(16, 185, 129, 0.35); padding: 2px 10px; border-radius: 999px; }
+.settings-saved[hidden] { display: none; }
+.settings-list { display: flex; flex-direction: column; gap: 12px; margin-top: 18px; }
 .setting-row { display: flex; align-items: center; gap: 12px; padding: 10px 14px; background: var(--darker); border: 1px solid var(--border); border-radius: 10px; cursor: pointer; }
 .setting-row input { width: 16px; height: 16px; accent-color: var(--accent); cursor: pointer; }
+.settings-domain-group { display: flex; flex-direction: column; gap: 8px; }
 .settings-lists-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 8px; color: var(--gray); font-size: 0.9rem; }
 .btn-sm { background: transparent; color: var(--accent); border: 1px solid var(--accent); padding: 4px 10px; border-radius: 6px; cursor: pointer; font-size: 0.8rem; }
+.domain-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.domain-chips:empty { display: none; }
+.domain-chip { display: inline-flex; align-items: center; gap: 6px; padding: 4px 8px 4px 10px; background: var(--darker); border: 1px solid var(--border); border-radius: 999px; font-size: 0.8rem; color: var(--light); }
+.domain-chip-remove { background: transparent; border: none; color: var(--gray); cursor: pointer; font-size: 0.95rem; line-height: 1; padding: 0 2px; border-radius: 50%; transition: color 0.15s ease, background 0.15s ease; }
+.domain-chip-remove:hover, .domain-chip-remove:focus-visible { color: #f87171; background: rgba(248, 113, 113, 0.12); outline: none; }
 
 /* FEATURES GRID - Fixed alignment */
 .features {

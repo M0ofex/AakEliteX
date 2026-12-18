@@ -117,18 +117,29 @@
             </div>
             <div class="filter-action-box">
                 <div class="settings-card" id="aak-settings-card">
-                    <div class="settings-status" id="aak-status">Checking userscript connection...</div>
+                    <div class="settings-status-bar">
+                        <div class="settings-status" id="aak-status">Checking userscript connection...</div>
+                        <span class="settings-saved" id="aak-saved" role="status" aria-live="polite" hidden>Saved ✓</span>
+                    </div>
                     <div class="settings-list" id="aak-controls" hidden>
                         <label class="setting-row"><input type="checkbox" id="opt-enabled"> <span><strong>Enable Protection</strong> — Master switch</span></label>
                         <label class="setting-row"><input type="checkbox" id="opt-spoof"> <span><strong>Referrer Spoof</strong> — Bypass soft paywalls</span></label>
                         <label class="setting-row"><input type="checkbox" id="opt-strict"> <span><strong>Strict Mode</strong> — Aggressive overlay &amp; blur removal</span></label>
                         <label class="setting-row"><input type="checkbox" id="opt-debug"> <span><strong>Debug Logs</strong> — Log actions to DevTools console</span></label>
                         <label class="setting-row"><input type="checkbox" id="opt-float"> <span><strong>Floating Button</strong> — Show ⚙️ (always hidden on videos/fullscreen)</span></label>
-                        <div class="settings-lists-meta">
-                            <span id="aak-wl-count">Whitelisted sites: 0</span>
-                            <button type="button" class="btn-sm" id="aak-clear-wl">Clear Whitelist</button>
-                            <span id="aak-lr-count">Learned sites: 0</span>
-                            <button type="button" class="btn-sm" id="aak-clear-lr">Clear Learned</button>
+                        <div class="settings-domain-group">
+                            <div class="settings-lists-meta">
+                                <span id="aak-wl-count">Whitelisted sites: 0</span>
+                                <button type="button" class="btn-sm" id="aak-clear-wl">Clear Whitelist</button>
+                            </div>
+                            <div class="domain-chips" id="aak-wl-list" role="list" aria-label="Whitelisted sites"></div>
+                        </div>
+                        <div class="settings-domain-group">
+                            <div class="settings-lists-meta">
+                                <span id="aak-lr-count">Learned sites: 0</span>
+                                <button type="button" class="btn-sm" id="aak-clear-lr">Clear Learned</button>
+                            </div>
+                            <div class="domain-chips" id="aak-lr-list" role="list" aria-label="Learned sites"></div>
                         </div>
                     </div>
                 </div>

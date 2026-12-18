@@ -73,11 +73,47 @@ function initScrollAnimations() {
 function initSettingsBridge() {
     const statusEl = document.getElementById('aak-status');
     const controlsEl = document.getElementById('aak-controls');
+    const savedEl = document.getElementById('aak-saved');
+    const wlListEl = document.getElementById('aak-wl-list');
+    const lrListEl = document.getElementById('aak-lr-list');
     if (!statusEl || !controlsEl) return;
 
     let currentState = null;
+    let saveTimer = null;
     const ids = ['enabled', 'spoof', 'strict', 'debug', 'float'];
     const mapKey = { enabled: 'enabled', spoof: 'spoof', strict: 'strict', debug: 'debug', float: 'floatBtn' };
+
+    const showSaved = () => {
+        if (!savedEl) return;
+        savedEl.hidden = false;
+        clearTimeout(saveTimer);
+        saveTimer = setTimeout(() => {
+            savedEl.hidden = true;
+        }, 1800);
+    };
+
+    const renderDomainChips = (container, domains, onRemove) => {
+        if (!container) return;
+        container.replaceChildren();
+        domains.forEach(domain => {
+            const chip = document.createElement('span');
+            chip.className = 'domain-chip';
+            chip.setAttribute('role', 'listitem');
+
+            const label = document.createElement('span');
+            label.textContent = domain;
+
+            const removeBtn = document.createElement('button');
+            removeBtn.type = 'button';
+            removeBtn.className = 'domain-chip-remove';
+            removeBtn.setAttribute('aria-label', `Remove ${domain}`);
+            removeBtn.textContent = '×';
+            removeBtn.addEventListener('click', () => onRemove(domain));
+
+            chip.append(label, removeBtn);
+            container.appendChild(chip);
+        });
+    };
 
     const render = (state) => {
         currentState = state;
@@ -88,13 +124,27 @@ function initSettingsBridge() {
             const el = document.getElementById(`opt-${k}`);
             if (el) el.checked = Boolean(state.settings[mapKey[k]]);
         });
-        document.getElementById('aak-wl-count').textContent = `Whitelisted sites: ${(state.settings.whitelist || []).length}`;
-        document.getElementById('aak-lr-count').textContent = `Learned sites: ${Object.keys(state.settings.learned || {}).length}`;
+        const whitelist = state.settings.whitelist || [];
+        const learned = state.settings.learned || {};
+        const learnedDomains = Object.keys(learned);
+
+        document.getElementById('aak-wl-count').textContent = `Whitelisted sites: ${whitelist.length}`;
+        document.getElementById('aak-lr-count').textContent = `Learned sites: ${learnedDomains.length}`;
+
+        renderDomainChips(wlListEl, whitelist, (domain) => {
+            pushSettings({ whitelist: whitelist.filter(d => d !== domain) });
+        });
+        renderDomainChips(lrListEl, learnedDomains, (domain) => {
+            const next = { ...learned };
+            delete next[domain];
+            pushSettings({ learned: next });
+        });
     };
 
     const pushSettings = (patch) => {
         if (!currentState) return;
         window.postMessage({ type: 'AAK_SET_SETTINGS', settings: { ...currentState.settings, ...patch } }, '*');
+        showSaved();
     };
 
     ids.forEach(k => {
