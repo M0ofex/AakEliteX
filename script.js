@@ -76,12 +76,32 @@ function initSettingsBridge() {
     const savedEl = document.getElementById('aak-saved');
     const wlListEl = document.getElementById('aak-wl-list');
     const lrListEl = document.getElementById('aak-lr-list');
+    const blockedCountEl = document.getElementById('aak-blocked-count');
+    const exportBtn = document.getElementById('aak-export');
+    const importBtn = document.getElementById('aak-import');
+    const importFileEl = document.getElementById('aak-import-file');
+    const importErrorEl = document.getElementById('aak-import-error');
     if (!statusEl || !controlsEl) return;
 
     let currentState = null;
     let saveTimer = null;
-    const ids = ['enabled', 'spoof', 'strict', 'debug', 'float'];
-    const mapKey = { enabled: 'enabled', spoof: 'spoof', strict: 'strict', debug: 'debug', float: 'floatBtn' };
+    let errorTimer = null;
+    const ids = [
+        'enabled', 'spoof', 'strict', 'debug', 'float',
+        'cleanUrls', 'blockPopups', 'allowCopy', 'hideCookies', 'hideLoginWalls'
+    ];
+    const mapKey = {
+        enabled: 'enabled',
+        spoof: 'spoof',
+        strict: 'strict',
+        debug: 'debug',
+        float: 'floatBtn',
+        cleanUrls: 'cleanUrls',
+        blockPopups: 'blockPopups',
+        allowCopy: 'allowCopy',
+        hideCookies: 'hideCookies',
+        hideLoginWalls: 'hideLoginWalls'
+    };
 
     const showSaved = () => {
         if (!savedEl) return;
@@ -90,6 +110,16 @@ function initSettingsBridge() {
         saveTimer = setTimeout(() => {
             savedEl.hidden = true;
         }, 1800);
+    };
+
+    const showImportError = (message) => {
+        if (!importErrorEl) return;
+        importErrorEl.textContent = message;
+        importErrorEl.hidden = false;
+        clearTimeout(errorTimer);
+        errorTimer = setTimeout(() => {
+            importErrorEl.hidden = true;
+        }, 3000);
     };
 
     const renderDomainChips = (container, domains, onRemove) => {
@@ -130,6 +160,10 @@ function initSettingsBridge() {
 
         document.getElementById('aak-wl-count').textContent = `Whitelisted sites: ${whitelist.length}`;
         document.getElementById('aak-lr-count').textContent = `Learned sites: ${learnedDomains.length}`;
+        if (blockedCountEl) {
+            const blockedCount = Number(state.settings.blockedCount) || 0;
+            blockedCountEl.textContent = `Blocked overlays: ${blockedCount}`;
+        }
 
         renderDomainChips(wlListEl, whitelist, (domain) => {
             pushSettings({ whitelist: whitelist.filter(d => d !== domain) });
@@ -155,6 +189,41 @@ function initSettingsBridge() {
 
     document.getElementById('aak-clear-wl')?.addEventListener('click', () => pushSettings({ whitelist: [] }));
     document.getElementById('aak-clear-lr')?.addEventListener('click', () => pushSettings({ learned: {} }));
+
+    exportBtn?.addEventListener('click', () => {
+        if (!currentState?.settings) return;
+        const blob = new Blob([JSON.stringify(currentState.settings, null, 2)], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement('a');
+        link.href = url;
+        link.download = 'aak-elite-x-backup.json';
+        document.body.appendChild(link);
+        link.click();
+        link.remove();
+        URL.revokeObjectURL(url);
+    });
+
+    importBtn?.addEventListener('click', () => {
+        importFileEl?.click();
+    });
+
+    importFileEl?.addEventListener('change', async (e) => {
+        const file = e.target.files?.[0];
+        e.target.value = '';
+        if (!file) return;
+        try {
+            const parsed = JSON.parse(await file.text());
+            if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) {
+                showImportError('Invalid settings backup: expected a JSON object.');
+                return;
+            }
+            if (importErrorEl) importErrorEl.hidden = true;
+            pushSettings(parsed);
+        } catch (err) {
+            console.error('Failed to import settings JSON', err);
+            showImportError('Failed to parse JSON file.');
+        }
+    });
 
     window.addEventListener('message', (e) => {
         if (e.source === window && e.data?.type === 'AAK_STATE') render(e.data);

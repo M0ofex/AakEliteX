@@ -127,6 +127,12 @@
                         <label class="setting-row"><input type="checkbox" id="opt-strict"> <span><strong>Strict Mode</strong> — Aggressive overlay &amp; blur removal</span></label>
                         <label class="setting-row"><input type="checkbox" id="opt-debug"> <span><strong>Debug Logs</strong> — Log actions to DevTools console</span></label>
                         <label class="setting-row"><input type="checkbox" id="opt-float"> <span><strong>Floating Button</strong> — Show ⚙️ (always hidden on videos/fullscreen)</span></label>
+                        <div class="settings-divider" role="separator"><span>Optional Protections</span></div>
+                        <label class="setting-row"><input type="checkbox" id="opt-cleanUrls"> <span><strong>Clean URLs</strong> — Strip tracking parameters from links</span></label>
+                        <label class="setting-row"><input type="checkbox" id="opt-blockPopups"> <span><strong>Popup Blocker</strong> — Block unwanted popups and redirects</span></label>
+                        <label class="setting-row"><input type="checkbox" id="opt-allowCopy"> <span><strong>Allow Copy &amp; Right-Click</strong> — Restore text selection and context menu</span></label>
+                        <label class="setting-row"><input type="checkbox" id="opt-hideCookies"> <span><strong>Cookie Banner Hider</strong> — Hide intrusive cookie consent banners</span></label>
+                        <label class="setting-row"><input type="checkbox" id="opt-hideLoginWalls"> <span><strong>Soft Login Wall Hider</strong> — Dismiss non-blocking login prompts</span></label>
                         <div class="settings-domain-group">
                             <div class="settings-lists-meta">
                                 <span id="aak-wl-count">Whitelisted sites: 0</span>
@@ -141,6 +147,15 @@
                             </div>
                             <div class="domain-chips" id="aak-lr-list" role="list" aria-label="Learned sites"></div>
                         </div>
+                        <div class="settings-footer">
+                            <span class="settings-blocked-count" id="aak-blocked-count">Blocked overlays: 0</span>
+                            <div class="settings-backup-actions">
+                                <button type="button" class="btn-sm" id="aak-export">Export JSON</button>
+                                <button type="button" class="btn-sm" id="aak-import">Import JSON</button>
+                                <input type="file" id="aak-import-file" accept=".json" hidden aria-label="Import settings JSON file">
+                            </div>
+                        </div>
+                        <span class="settings-error" id="aak-import-error" role="alert" hidden></span>
                     </div>
                 </div>
             </div>
